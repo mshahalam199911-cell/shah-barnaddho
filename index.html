@@ -20,7 +20,7 @@ header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px 
 .top{display:flex;gap:8px;align-items:center;justify-content:space-between;max-width:1100px;margin:auto}
 .logo{display:flex;gap:10px;align-items:center;font-weight:700;font-size:1.15rem}
 .logo i{font:700 1.7rem "Noto Sans JP",sans-serif;font-style:normal;background:linear-gradient(135deg,var(--brand),var(--b2));color:#fff;width:46px;height:46px;border-radius:14px;display:grid;place-items:center}
-.wrap{max-width:1100px;margin:auto;display:flex;flex-direction:row-reverse;gap:16px;padding:16px;align-items:flex-start}
+.wrap{max-width:1100px;margin:auto;display:flex;flex-direction:row;gap:16px;padding:16px;align-items:flex-start}
 aside{width:236px;flex:none;position:sticky;top:78px;display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 92px);overflow:auto}
 main{flex:1;min-width:0}
 @media(max-width:800px){.wrap{flex-direction:column;padding:10px}aside{width:100%;position:static;flex-direction:row;overflow-x:auto;max-height:none;padding-bottom:6px}.sep{display:none}}
@@ -97,6 +97,10 @@ function home(){const w=W(),d=w[new Date().getDate()%w.length];
  return `<section class="hero"><div class="rainbow jp" aria-hidden="true"><span>あ</span><span>ア</span><span>学</span><span>日</span><span>本</span></div><h1>${j("বাংলায় জাপানি, N5 থেকে N1 পর্যন্ত","Japanese in Bangla, N5 to N1")}</h1>
  <p>${j("বাংলাদেশি শিক্ষার্থী ও কর্মীদের জন্য বিনামূল্যের জাপানি ভাষা। লগইন লাগবে না।","Free Japanese for Bangladeshi learners. No login.")}</p>
  <div class="row">${L.map(l=>`<button data-lv="${l[0]}">${l[0]}</button>`).join("")}</div></section>
+ <div class="row" style="margin:12px 0">${NAV.slice(1).map(n=>`<button data-v="${n[0]}">${n[1]} ${j(n[2],n[3])}</button>`).join("")}</div>
+ <div class="g2"><div class="card"><h2>📚 ${j("কী কী আছে","What's inside")}</h2><p>${W().length} ${j("শব্দ","words")} · ${K.length} ${j("কানজি","kanji")} · ${A().length} ${j("অডিও","audio")} · ${G.length} ${j("ব্যাকরণ পয়েন্ট","grammar points")} · ${H.length*2} ${j("কানা","kana")}</p></div>
+ <div class="card"><h2>🧭 ${j("কীভাবে শিখবেন","How to learn")}</h2><p>${j("১) আগে কানা শিখুন। ২) প্রতিদিন ফ্ল্যাশকার্ড করুন। ৩) অডিও শুনে বলুন। ৪) কুইজে যাচাই করুন।","1) Learn kana. 2) Do flashcards daily. 3) Listen and repeat. 4) Check with quizzes.")}</p></div></div>
+ <div class="card"><h2>🗺 ${j("রোডম্যাপ","Roadmap")}</h2>${L.map(l=>`<p><b>${l[0]}</b> — ~${l[1].toLocaleString()} ${j("শব্দ","words")}, ~${l[2]} ${j("কানজি","kanji")}, ${j("পাস নম্বর","pass mark")} ${l[3]}</p>`).join("")}</div>
  <div class="card"><h2>${j("আজকের শব্দ","Word of the day")}</h2><div class="jp big">${esc(d[0])}</div><div class="jp">${esc(d[1])} · ${esc(d[2])}</div><div>🗣 ${bn(d[2])}</div><div>${esc(d[3])} · ${esc(d[4])}</div><button class="pri" data-say="${esc(d[1])}">🔊</button></div>
  <div class="card"><h2>${j("আপনার অগ্রগতি","Your progress")}</h2><p>${j("শেখা শব্দ","Words learned")}: <b>${learned()}</b> / ${w.length}</p><progress max="${w.length}" value="${learned()}" style="width:100%"></progress></div>
  <div class="card"><h2>💬 ${j("WhatsApp চ্যানেল","WhatsApp Channel")}</h2><p>${j("নতুন লেসন ও আপডেট পেতে যোগ দিন।","Join for new lessons and updates.")}</p><a class="btn wa" href="${WA}" target="_blank" rel="noopener">${j("চ্যানেলে যোগ দিন","Join channel")}</a></div>`}
